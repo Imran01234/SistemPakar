@@ -1,0 +1,162 @@
+========================================
+PANDUAN INSTALASI CEPAT
+Sistem Pakar Diagnosa Epilepsi
+========================================
+
+LANGKAH 1: PERSIAPAN
+--------------------
+Pastikan Anda sudah install:
+✓ XAMPP (atau WAMP/LAMP/MAMP)
+✓ Web Browser (Chrome/Firefox/Edge)
+
+LANGKAH 2: EKSTRAK FILE
+-----------------------
+1. Ekstrak semua file ke folder:
+   C:\xampp\htdocs\epilepsi\
+   (untuk XAMPP di Windows)
+   
+   atau
+   
+   /Applications/XAMPP/htdocs/epilepsi/
+   (untuk XAMPP di Mac)
+
+2. Pastikan struktur folder seperti ini:
+   epilepsi/
+   ├── index.php
+   ├── process.php
+   ├── config.php
+   ├── style.css
+   ├── script.js
+   ├── database.sql
+   └── README.md
+
+LANGKAH 3: BUAT DATABASE
+------------------------
+1. Start XAMPP → klik Start pada Apache dan MySQL
+
+2. Buka browser, ketik: http://localhost/phpmyadmin
+
+3. Klik "New" di sidebar kiri
+
+4. Nama database: sistem_pakar_epilepsi
+
+5. Klik "Create"
+
+LANGKAH 4: IMPORT DATABASE
+--------------------------
+1. Klik database "sistem_pakar_epilepsi" yang baru dibuat
+
+2. Klik tab "Import" di menu atas
+
+3. Klik "Choose File" → pilih file "database.sql"
+
+4. Scroll ke bawah → klik "Go"
+
+5. Tunggu sampai muncul pesan sukses
+
+LANGKAH 5: SETTING KONFIGURASI (OPSIONAL)
+------------------------------------------
+Hanya jika username/password MySQL Anda berbeda dari default:
+
+1. Buka file "config.php" dengan text editor
+
+2. Edit baris berikut sesuai setting MySQL Anda:
+   define('DB_HOST', 'localhost');     // biasanya localhost
+   define('DB_USER', 'root');          // username MySQL
+   define('DB_PASS', '');              // password MySQL (kosongkan jika tidak ada)
+   define('DB_NAME', 'sistem_pakar_epilepsi');
+
+3. Save file
+
+LANGKAH 6: JALANKAN APLIKASI
+----------------------------
+1. Pastikan Apache dan MySQL di XAMPP masih running
+
+2. Buka browser
+
+3. Ketik di address bar:
+   http://localhost/epilepsi/index.php
+
+4. Jika berhasil, halaman sistem pakar akan muncul!
+
+========================================
+TROUBLESHOOTING (JIKA ADA MASALAH)
+========================================
+
+MASALAH 1: "Connection failed" atau "Database error"
+SOLUSI:
+- Pastikan MySQL sudah running di XAMPP
+- Cek username/password di config.php
+- Pastikan database sudah dibuat dan diimport
+
+MASALAH 2: Halaman blank/putih
+SOLUSI:
+- Cek error dengan tambahkan ini di baris pertama index.php:
+  <?php
+  error_reporting(E_ALL);
+  ini_set('display_errors', 1);
+  ?>
+- Baca error yang muncul untuk tahu masalahnya
+
+MASALAH 3: Style/CSS tidak muncul
+SOLUSI:
+- Pastikan file style.css ada di folder yang sama dengan index.php
+- Clear cache browser (Ctrl+Shift+Delete)
+- Refresh halaman (Ctrl+F5)
+
+MASALAH 4: Form tidak bisa disubmit
+SOLUSI:
+- Cek apakah file process.php ada
+- Pastikan JavaScript enabled di browser
+- Cek console browser untuk error (F12 → Console)
+
+========================================
+CARA MENGGUNAKAN SISTEM
+========================================
+
+1. ISI DATA PASIEN
+   - Masukkan nama lengkap
+   - Masukkan umur
+   - Pilih jenis kelamin
+
+2. PILIH GEJALA
+   - Centang semua gejala yang dialami
+   - Pilih tingkat keyakinan untuk setiap gejala:
+     * Sangat Yakin (1.0) - Anda 100% yakin gejala ada
+     * Yakin (0.8) - Anda yakin gejala ada
+     * Cukup Yakin (0.6) - Anda agak yakin
+     * Tidak Yakin (0.4) - Anda kurang yakin
+     * Sangat Tidak Yakin (0.2) - Anda sangat ragu
+
+3. KLIK "DIAGNOSA SEKARANG"
+   - Sistem akan memproses dengan backward chaining
+   - Hasil akan muncul otomatis
+
+4. LIHAT HASIL
+   - Diagnosa penyakit epilepsi
+   - Tingkat kepastian (%)
+   - Penanganan yang disarankan
+   - Pencegahan
+
+========================================
+KONTAK & SUPPORT
+========================================
+
+Jika masih ada masalah:
+1. Baca README.md untuk dokumentasi lengkap
+2. Cek kembali semua langkah instalasi
+3. Pastikan semua file sudah lengkap
+4. Coba restart Apache dan MySQL di XAMPP
+
+========================================
+DISCLAIMER
+========================================
+
+⚠️ PENTING:
+Sistem ini HANYA untuk referensi dan pembelajaran!
+Hasil diagnosa BUKAN diagnosa medis yang sah.
+Selalu konsultasikan dengan dokter spesialis!
+
+========================================
+
+Selamat menggunakan! 🎉
